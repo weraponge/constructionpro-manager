@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temp files
+tmp_openpyxl/
+*.tmp
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Don't ignore the JSON — it's needed for the dashboard to work
+# But users can regenerate it from the Excel file

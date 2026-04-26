@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ConstructionPro Manager — Data-Driven Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts-more.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/solid-gauge.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/xrange.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/sankey.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/accessibility.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--p:#1a5276;--a:#2e86c1;--s:#27ae60;--w:#f39c12;--d:#e74c3c;--i:#3498db;--dk:#2c3e50;--lt:#ecf0f1;--sf:#fff;--bg:#f4f6f8;--tx:#2c3e50;--ts:#5d6d7e;--bd:#d5dbdb;--r:10px;--f:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--fm:'SF Mono','Cascadia Code','Consolas',monospace}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--f);background:var(--bg);color:var(--tx);line-height:1.5}
+.hdr{background:linear-gradient(135deg,var(--p),var(--a));color:#fff;padding:20px 28px;display:flex;justify-content:space-between;align-items:center}.hdr h1{font-size:22px}.hdr h1 i{margin-right:10px}.hdr-m{font-size:13px;opacity:.85;display:flex;gap:20px}.hdr-m span i{margin-right:5px}
+.nav{background:var(--sf);border-bottom:2px solid var(--bd);display:flex;overflow-x:auto;padding:0 12px}.nav button{padding:12px 16px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--ts);white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;display:flex;align-items:center;gap:6px;font-family:var(--f)}.nav button:hover{color:var(--a);background:rgba(46,134,193,.05)}.nav button.on{color:var(--a);border-bottom-color:var(--a)}
+.cnt{padding:20px 24px;max-width:1400px;margin:0 auto}.tab{display:none}.tab.on{display:block}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px;margin-bottom:16px}.ct{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}.ct i{color:var(--a)}
+.kr{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}.kc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;text-align:center;border-top:4px solid var(--a);transition:transform .15s}.kc:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}.kl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ts);margin-bottom:6px}.kv{font-size:26px;font-weight:700;font-family:var(--fm)}.ks{font-size:11px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--ts);font-weight:600;padding:10px 12px;border-bottom:2px solid var(--bd);font-size:11px;text-transform:uppercase;letter-spacing:.04em}td{padding:10px 12px;border-bottom:1px solid var(--lt)}tr:hover td{background:rgba(46,134,193,.03)}
+.b{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600}.bg{background:#e8f8f0;color:#1a8a4a}.bo{background:#fef5e7;color:#b7791f}.br{background:#fde8e8;color:#c53030}.bb{background:#e8f0fe;color:#2b6cb0}.bx{background:#edf2f7;color:#4a5568}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.sy{max-height:350px;overflow-y:auto}.sy::-webkit-scrollbar{width:5px}.sy::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+.ab{padding:10px 16px;border-radius:6px;font-size:13px;margin-bottom:14px;display:flex;align-items:center;gap:8px}.aw{background:#fef5e7;border-left:4px solid var(--w);color:#7c5e1a}.ai{background:#e8f0fe;border-left:4px solid var(--i);color:#1e4a7a}.as{background:#e8f8f0;border-left:4px solid var(--s);color:#1a6b3a}.ad{background:#fde8e8;border-left:4px solid var(--d);color:#9b2c2c}
+.sd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.tl{display:flex;gap:14px;padding:12px 0}.td{width:12px;height:12px;border-radius:50%;margin-top:4px;flex-shrink:0}.tc{flex:1}.tdt{font-size:11px;color:var(--ts)}.ttx{font-size:13px;font-weight:500}
+.cl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--lt);font-size:13px}.cl input{width:16px;height:16px;accent-color:var(--a)}
+#load-msg{text-align:center;padding:60px;font-size:16px;color:var(--ts)}
+@media print{.nav{display:none}.tab{display:block!important;page-break-before:always}.tab:first-child{page-break-before:auto}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="hdr"><div><h1><i class="fa-solid fa-helmet-safety"></i> ConstructionPro Manager</h1><div style="font-size:13px;opacity:.8;margin-top:4px" id="hdr-sub">Loading data...</div></div><div class="hdr-m" id="hdr-meta"></div></div>
+<div class="nav" id="nav-bar"></div>
+<div class="cnt" id="main-content"><div id="load-msg"><i class="fa-solid fa-spinner fa-spin"></i> Loading ConstructionPro-Data.json...</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const fmt=n=>n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1e3?'$'+(n/1e3).toFixed(0)+'K':'$'+n;
+const fmtN=n=>n.toLocaleString();
+const pct=n=>(n*100).toFixed(1)+'%';
+const P='#2e86c1',S='#27ae60',W='#f39c12',D='#e74c3c',I='#3498db',DK='#2c3e50',TX='#5d6d7e',GR='#d5dbdb';
+const BT={chart:{backgroundColor:'transparent',style:{fontFamily:'-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif'}},title:{style:{color:DK,fontSize:'14px',fontWeight:'700'}},xAxis:{labels:{style:{color:TX,fontSize:'11px'}},lineColor:GR,tickColor:GR,gridLineColor:GR},yAxis:{labels:{style:{color:TX,fontSize:'11px'}},gridLineColor:GR,title:{style:{color:TX,fontSize:'11px'}}},legend:{itemStyle:{color:TX,fontSize:'11px'}},tooltip:{backgroundColor:'#fff',borderColor:GR,style:{color:DK,fontSize:'12px'}},credits:{enabled:false},colors:[P,S,W,D,I,'#8b5cf6','#ec4899','#f97316']};
+
+function badge(text){const m={'Approved':'bg','High':'br','Medium':'bo','Low':'bg','Complete':'bg','In Progress':'bb','Pending':'bo','Active':'bg','Delayed':'bo','Future':'bx','Preliminary':'bx','Under Review':'bb','Fabricating':'bb','In Transit':'bg','Ordered':'bx','Paid':'bg','Fail':'br','Pass':'bg','Conditional':'bo','Critical':'br','Resolved':'bg','Scheduled':'bx'};return`<span class="b ${m[text]||'bx'}">${text}</span>`}
+function statusDot(s){const m={Active:'background:var(--s)',Maintenance:'background:var(--w)',Idle:'background:var(--d)'};return`<span class="sd" style="${m[s]||'background:var(--ts)'}"></span>${s}`}
+
+function buildDashboard(d){
+  const info=d.project_info||{};
+  const projName=info['Project Name']||'Construction Project';
+  const totalBudget=d.cost_total||0;
+  const budgetSpent=d.budget.reduce((s,m)=>s+m.actual,0);
+  const progress=totalBudget>0?Math.round(budgetSpent/totalBudget*100):0;
+  const completedMs=d.milestones.filter(m=>m.status==='Complete').length;
+  const totalMs=d.milestones.length;
+  const coTotal=d.change_orders.reduce((s,c)=>s+c.amount,0);
+  const totalWorkers=Object.values(d.workforce).reduce((s,arr)=>s+(arr[6]||0),0); // Jul index=6
+  const openRisks=d.risks.length;
+
+  // Header
+  $('h1').innerHTML=`<i class="fa-solid fa-helmet-safety"></i> ${projName}`;
+  $('#hdr-sub').textContent='Comprehensive Construction Project Lifecycle Management';
+  $('#hdr-meta').innerHTML=`<span><i class="fa-solid fa-building"></i> ${projName}</span><span><i class="fa-solid fa-calendar"></i> ${info['Project Start Date']||''} to ${info['Target Completion']||''}</span><span><i class="fa-solid fa-circle-check"></i> ${completedMs}/${totalMs} Milestones</span>`;
+
+  // Tabs
+  const tabs=[
+    ['dashboard','fa-gauge-high','Dashboard'],['estimate','fa-calculator','Cost Estimate'],
+    ['budget','fa-wallet','Budget'],['resources','fa-people-group','Resources'],
+    ['procurement','fa-truck-fast','Procurement'],['planning','fa-diagram-project','Planning'],
+    ['evaluation','fa-chart-line','Evaluation'],['contracts','fa-file-contract','Contracts'],
+    ['financial','fa-landmark','Financial'],['afterservice','fa-screwdriver-wrench','After-Service'],
+    ['site','fa-hard-hat','Site Mgmt']
+  ];
+  $('#nav-bar').innerHTML=tabs.map((t,i)=>`<button data-tab="${t[0]}" class="${i===0?'on':''}"><i class="fa-solid ${t[1]}"></i> ${t[2]}</button>`).join('');
+
+  // Content
+  let html = '';
+
+  // ===== DASHBOARD =====
+  html+=`<div id="dashboard" class="tab on">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Total Project Value</div><div class="kv">${fmt(totalBudget)}</div><div class="ks" style="color:var(--i)">${info['Project Type']||''}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Budget Spent</div><div class="kv">${fmt(budgetSpent)}</div><div class="ks" style="color:var(--s)">${progress}% of total</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Milestones</div><div class="kv">${completedMs}/${totalMs}</div><div class="ks" style="color:var(--s)">${Math.round(completedMs/totalMs*100)}% complete</div></div>
+      <div class="kc" style="border-top-color:var(--w)"><div class="kl">Change Orders</div><div class="kv">${fmt(coTotal)}</div><div class="ks" style="color:var(--w)">${d.change_orders.length} orders</div></div>
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Workforce (Current)</div><div class="kv">${fmtN(totalWorkers)}</div><div class="ks">${Object.keys(d.workforce).length} trades</div></div>
+      <div class="kc" style="border-top-color:var(--d)"><div class="kl">Open Risks</div><div class="kv">${openRisks}</div><div class="ks" style="color:var(--d)">${d.risks.filter(r=>r.score>=10).length} critical</div></div>
+    </div>
+    <div class="g2"><div class="card"><div class="ct"><i class="fa-solid fa-chart-pie"></i> Budget Allocation</div><div id="ch-alloc" style="height:300px"></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-chart-area"></i> Budget vs Actual</div><div id="ch-bva" style="height:300px"></div></div></div>
+  </div>`;
+
+  // ===== COST ESTIMATE =====
+  html+=`<div id="estimate" class="tab">
+    <div class="card"><div class="ct"><i class="fa-solid fa-calculator"></i> Cost Estimation Breakdown</div>
+    <table><thead><tr><th>CSI Div</th><th>Description</th><th>Cost</th><th>% of Total</th><th>Confidence</th><th>Status</th></tr></thead><tbody>
+    ${d.cost_estimate.map(e=>`<tr><td>${e.division}</td><td>${e.description}</td><td>${fmt(e.cost)}</td><td>${totalBudget>0?pct(e.cost/totalBudget):''}</td><td>${badge(e.confidence)}</td><td>${badge(e.status)}</td></tr>`).join('')}
+    <tr style="font-weight:700;background:#e8f0fe"><td></td><td>TOTAL</td><td>${fmt(totalBudget)}</td><td>100%</td><td></td><td></td></tr>
+    </tbody></table></div>
+    <div class="g2"><div class="card"><div class="ct"><i class="fa-solid fa-chart-column"></i> Cost by Division</div><div id="ch-div" style="height:300px"></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-chart-pie"></i> Cost Distribution</div><div id="ch-pie" style="height:300px"></div></div></div>
+  </div>`;
+
+  // ===== BUDGET =====
+  html+=`<div id="budget" class="tab">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Total Budget</div><div class="kv">${fmt(totalBudget)}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Spent to Date</div><div class="kv">${fmt(budgetSpent)}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Remaining</div><div class="kv">${fmt(totalBudget-budgetSpent)}</div></div>
+      <div class="kc" style="border-top-color:var(--d)"><div class="kl">Change Orders</div><div class="kv">${fmt(coTotal)}</div></div>
+    </div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-chart-bar"></i> Budget vs Actual</div><div id="ch-bt" style="height:350px"></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-file-invoice-dollar"></i> Change Order Log</div><div class="sy">
+    <table><thead><tr><th>CO #</th><th>Description</th><th>Amount</th><th>Requested By</th><th>Date</th><th>Impact</th><th>Status</th></tr></thead><tbody>
+    ${d.change_orders.map(c=>`<tr><td>${c.id}</td><td>${c.description}</td><td>${fmt(c.amount)}</td><td>${c.requested_by}</td><td>${c.date}</td><td>${c.impact}</td><td>${badge(c.status)}</td></tr>`).join('')}
+    </tbody></table></div></div>
+  </div>`;
+
+  // ===== RESOURCES =====
+  html+=`<div id="resources" class="tab">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Total Workforce (Jul)</div><div class="kv">${fmtN(totalWorkers)}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Trades</div><div class="kv">${Object.keys(d.workforce).length}</div></div>
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Equipment Units</div><div class="kv">${d.equipment.length}</div></div>
+    </div>
+    <div class="g2"><div class="card"><div class="ct"><i class="fa-solid fa-users"></i> Crew Allocation</div><div id="ch-crew" style="height:300px"></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-chart-line"></i> Workforce Loading</div><div id="ch-wl" style="height:300px"></div></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-truck-monster"></i> Equipment</div>
+    <table><thead><tr><th>Equipment</th><th>ID</th><th>Status</th><th>Operator</th><th>Hours</th><th>Daily Rate</th></tr></thead><tbody>
+    ${d.equipment.map(e=>`<tr><td>${e.name}</td><td>${e.id}</td><td>${statusDot(e.status)}</td><td>${e.operator||'—'}</td><td>${fmtN(e.hours)}</td><td>$${fmtN(e.daily_rate)}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`;
+
+  // ===== PROCUREMENT =====
+  html+=`<div id="procurement" class="tab">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Total POs</div><div class="kv">${d.procurement.length}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">On-Time</div><div class="kv">${d.procurement.filter(p=>p.status!=='Delayed').length}/${d.procurement.length}</div></div>
+      <div class="kc" style="border-top-color:var(--d)"><div class="kl">Delayed</div><div class="kv">${d.procurement.filter(p=>p.status==='Delayed').length}</div></div>
+    </div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-boxes-stacked"></i> Material Tracker</div><div class="sy">
+    <table><thead><tr><th>Material</th><th>Supplier</th><th>PO</th><th>Qty</th><th>Total</th><th>Lead Time</th><th>ETA</th><th>Status</th></tr></thead><tbody>
+    ${d.procurement.map(p=>`<tr><td>${p.material}</td><td>${p.supplier}</td><td>${p.po}</td><td>${p.quantity}</td><td>${fmt(p.total)}</td><td>${p.lead_time}</td><td>${p.eta}</td><td>${badge(p.status)}</td></tr>`).join('')}
+    </tbody></table></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-chart-pie"></i> Spend by Material</div><div id="ch-proc" style="height:300px"></div></div>
+  </div>`;
+
+  // ===== PLANNING =====
+  html+=`<div id="planning" class="tab">
+    <div class="card"><div class="ct"><i class="fa-solid fa-timeline"></i> Project Schedule</div><div id="ch-gantt" style="height:380px"></div></div>
+    <div class="g2"><div class="card"><div class="ct"><i class="fa-solid fa-list-check"></i> Milestones</div><div class="sy">
+    ${d.milestones.map(m=>{const col=m.status==='Complete'?'var(--s)':m.status==='In Progress'?'var(--a)':'var(--ts)';return`<div class="tl"><div class="td" style="background:${col}"></div><div class="tc"><div class="ttx">${m.name}</div><div class="tdt">${m.start} → ${m.end} — ${badge(m.status)} ${m.notes?'<em>'+m.notes+'</em>':''}</div></div></div>`}).join('')}
+    </div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-route"></i> Critical Path</div><div class="sy">
+    <table><thead><tr><th>Activity</th><th>Duration</th><th>Float</th><th>Status</th></tr></thead><tbody>
+    ${d.milestones.filter(m=>m.float===0&&m.duration>0).map(m=>`<tr><td>${m.name}</td><td>${m.duration} days</td><td style="color:var(--d);font-weight:600">0 days</td><td>${badge(m.status)}</td></tr>`).join('')}
+    </tbody></table></div></div></div>
+  </div>`;
+
+  // ===== EVALUATION =====
+  html+=`<div id="evaluation" class="tab">
+    <div class="g2"><div class="card"><div class="ct"><i class="fa-solid fa-gauge"></i> Project Health</div>
+    <div style="display:flex;gap:10px"><div id="g-sched" style="height:200px;flex:1"></div><div id="g-cost" style="height:200px;flex:1"></div><div id="g-quality" style="height:200px;flex:1"></div></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-spider"></i> Performance Radar</div><div id="ch-radar" style="height:300px"></div></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-flag"></i> Risk Register</div><div class="sy">
+    <table><thead><tr><th>ID</th><th>Risk</th><th>Prob</th><th>Impact</th><th>Score</th><th>Mitigation</th><th>Owner</th></tr></thead><tbody>
+    ${d.risks.map(r=>`<tr><td>${r.id}</td><td>${r.description}</td><td>${badge(r.probability)}</td><td>${badge(r.impact)}</td><td style="font-weight:700;color:${r.score>=10?'var(--d)':r.score>=6?'var(--w)':'inherit'}">${r.score}</td><td>${r.mitigation}</td><td>${r.owner}</td></tr>`).join('')}
+    </tbody></table></div></div>
+  </div>`;
+
+  // ===== CONTRACTS =====
+  html+=`<div id="contracts" class="tab">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Total Contracts</div><div class="kv">${d.contracts.length}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Total Value</div><div class="kv">${fmt(d.contracts.reduce((s,c)=>s+c.value,0))}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Active</div><div class="kv">${d.contracts.filter(c=>c.status==='Active').length}</div></div>
+    </div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-file-contract"></i> Contract Registry</div>
+    <table><thead><tr><th>ID</th><th>Contractor</th><th>Type</th><th>Value</th><th>Milestones</th><th>Compliance</th><th>Status</th></tr></thead><tbody>
+    ${d.contracts.map(c=>`<tr><td>${c.id}</td><td>${c.contractor}</td><td>${c.type}</td><td>${fmt(c.value)}</td><td>${c.milestones_done}/${c.milestones_total}</td><td>${pct(c.compliance)}</td><td>${badge(c.status)}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-money-bill-transfer"></i> Payment Flow</div><div id="ch-flow" style="height:300px"></div></div>
+  </div>`;
+
+  // ===== FINANCIAL =====
+  html+=`<div id="financial" class="tab">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Project Financing</div><div class="kv">${fmt(totalBudget)}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Draws Completed</div><div class="kv">${d.draws.filter(dr=>dr.status==='Paid').length}/${d.draws.length}</div></div>
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Total Disbursed</div><div class="kv">${fmt(d.draws.reduce((s,dr)=>s+dr.approved,0))}</div></div>
+    </div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-chart-column"></i> Monthly Spend Breakdown</div><div id="ch-spend" style="height:300px"></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-file-invoice"></i> Draw Schedule</div>
+    <table><thead><tr><th>Draw</th><th>Period</th><th>Requested</th><th>Approved</th><th>Retainage</th><th>Status</th></tr></thead><tbody>
+    ${d.draws.map(dr=>`<tr><td>${dr.number}</td><td>${dr.period}</td><td>${fmt(dr.requested)}</td><td>${dr.approved?fmt(dr.approved):'—'}</td><td>${dr.retainage?fmt(dr.retainage):'—'}</td><td>${badge(dr.status)}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`;
+
+  // ===== AFTER-SERVICE =====
+  const resolved=d.punch_list.filter(p=>p.status==='Resolved').length;
+  html+=`<div id="afterservice" class="tab">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Punch List</div><div class="kv">${resolved}/${d.punch_list.length}</div><div class="ks" style="color:var(--s)">${d.punch_list.length>0?Math.round(resolved/d.punch_list.length*100):0}% resolved</div></div>
+      <div class="kc" style="border-top-color:var(--w)"><div class="kl">Warranty Claims</div><div class="kv">${d.warranties.reduce((s,w)=>s+w.claims,0)}</div></div>
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Warranties Tracked</div><div class="kv">${d.warranties.length}</div></div>
+    </div>
+    <div class="g2"><div class="card"><div class="ct"><i class="fa-solid fa-clipboard-list"></i> Punch List</div><div class="sy">
+    <table><thead><tr><th>Item</th><th>Location</th><th>Trade</th><th>Priority</th><th>Status</th></tr></thead><tbody>
+    ${d.punch_list.map(p=>`<tr><td>${p.item}</td><td>${p.location}</td><td>${p.trade}</td><td>${badge(p.priority)}</td><td>${badge(p.status)}</td></tr>`).join('')}
+    </tbody></table></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-shield-halved"></i> Warranty Tracker</div><div class="sy">
+    <table><thead><tr><th>System</th><th>Contractor</th><th>Expiry</th><th>Duration</th><th>Claims</th></tr></thead><tbody>
+    ${d.warranties.map(w=>`<tr><td>${w.system}</td><td>${w.contractor}</td><td>${w.expiry}</td><td>${w.duration}</td><td>${w.claims}</td></tr>`).join('')}
+    </tbody></table></div></div></div>
+  </div>`;
+
+  // ===== SITE MANAGEMENT =====
+  const lastSafety=d.safety.length>0?d.safety[d.safety.length-1]:{};
+  html+=`<div id="site" class="tab">
+    <div class="kr">
+      <div class="kc" style="border-top-color:var(--s)"><div class="kl">Days Without Incident</div><div class="kv">${lastSafety.days_without_incident||0}</div></div>
+      <div class="kc" style="border-top-color:var(--i)"><div class="kl">Current TRIR</div><div class="kv">${lastSafety.trir||0}</div></div>
+      <div class="kc" style="border-top-color:var(--w)"><div class="kl">Open Inspections</div><div class="kv">${d.inspections.filter(i=>i.result==='Fail'||i.result==='Conditional').length}</div></div>
+    </div>
+    <div class="g2"><div class="card"><div class="ct"><i class="fa-solid fa-shield"></i> Safety Trend</div><div id="ch-safety" style="height:280px"></div></div>
+    <div class="card"><div class="ct"><i class="fa-solid fa-clipboard-check"></i> Inspection Log</div><div class="sy">
+    <table><thead><tr><th>Date</th><th>Inspector</th><th>Area</th><th>Type</th><th>Findings</th><th>Result</th></tr></thead><tbody>
+    ${d.inspections.map(i=>`<tr><td>${i.date}</td><td>${i.inspector}</td><td>${i.area}</td><td>${i.type}</td><td>${i.findings}</td><td>${badge(i.result)}</td></tr>`).join('')}
+    </tbody></table></div></div></div>
+  </div>`;
+
+  $('#main-content').innerHTML=html;
+
+  // Tab nav
+  $$('#nav-bar button').forEach(btn=>{btn.onclick=()=>{
+    $$('#nav-bar button').forEach(b=>b.classList.remove('on'));
+    $$('.tab').forEach(t=>t.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById(btn.dataset.tab).classList.add('on');
+    setTimeout(()=>window.dispatchEvent(new Event('resize')),50);
+  }});
+
+  // ===== CHARTS =====
+  const months=d.budget.map(b=>b.month);
+
+  // Budget allocation donut
+  Highcharts.chart('ch-alloc',Highcharts.merge(BT,{chart:{type:'pie'},title:{text:''},plotOptions:{pie:{innerSize:'55%',dataLabels:{format:'<b>{point.name}</b>: {point.percentage:.1f}%',style:{fontSize:'11px'}}}},series:[{data:d.cost_estimate.map((e,i)=>({name:e.description.split(/[,\/]/)[0].trim(),y:e.cost,color:BT.colors[i%BT.colors.length]}))}]}));
+
+  // Budget vs Actual
+  Highcharts.chart('ch-bva',Highcharts.merge(BT,{chart:{type:'areaspline'},title:{text:''},xAxis:{categories:months},yAxis:{title:{text:'Amount ($)'}},tooltip:{shared:true,valuePrefix:'$'},plotOptions:{areaspline:{fillOpacity:.1,marker:{radius:3}}},series:[{name:'Budget',data:d.budget.map(b=>b.budget),color:P,dashStyle:'Dash'},{name:'Actual',data:d.budget.map(b=>b.actual||null),color:S}]}));
+
+  // Cost by division bar
+  Highcharts.chart('ch-div',Highcharts.merge(BT,{chart:{type:'bar'},title:{text:''},xAxis:{categories:d.cost_estimate.map(e=>e.description.split(/[,\/]/)[0].trim())},yAxis:{title:{text:'Cost ($)'}},series:[{name:'Cost',data:d.cost_estimate.map(e=>e.cost),colorByPoint:true}],plotOptions:{bar:{borderRadius:4}},legend:{enabled:false}}));
+
+  // Cost pie
+  Highcharts.chart('ch-pie',Highcharts.merge(BT,{chart:{type:'pie'},title:{text:''},plotOptions:{pie:{dataLabels:{format:'{point.name}: {point.percentage:.0f}%',style:{fontSize:'11px'}}}},series:[{data:d.cost_estimate.map((e,i)=>({name:e.division,y:e.cost,color:BT.colors[i%BT.colors.length]}))}]}));
+
+  // Budget tracking
+  Highcharts.chart('ch-bt',Highcharts.merge(BT,{chart:{type:'column'},title:{text:''},xAxis:{categories:months},yAxis:{title:{text:'$'}},tooltip:{shared:true,valuePrefix:'$'},plotOptions:{column:{borderRadius:3,groupPadding:.15}},series:[{name:'Budget',data:d.budget.map(b=>b.budget),color:P},{name:'Actual',data:d.budget.map(b=>b.actual||null),color:S}]}));
+
+  // Crew allocation pie
+  const trades=Object.entries(d.workforce);
+  Highcharts.chart('ch-crew',Highcharts.merge(BT,{chart:{type:'pie'},title:{text:''},plotOptions:{pie:{dataLabels:{format:'{point.name}: {point.y}',style:{fontSize:'11px'}}}},series:[{data:trades.map(([t,arr],i)=>({name:t,y:arr[6]||0,color:BT.colors[i%BT.colors.length]}))}]}));
+
+  // Workforce loading
+  const wlMonths=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  Highcharts.chart('ch-wl',Highcharts.merge(BT,{chart:{type:'areaspline'},title:{text:''},xAxis:{categories:wlMonths},yAxis:{title:{text:'Headcount'}},plotOptions:{areaspline:{stacking:'normal',fillOpacity:.3}},series:trades.map(([t,arr],i)=>({name:t,data:arr,color:BT.colors[i%BT.colors.length]}))}));
+
+  // Procurement spend
+  Highcharts.chart('ch-proc',Highcharts.merge(BT,{chart:{type:'pie'},title:{text:''},plotOptions:{pie:{innerSize:'45%',dataLabels:{format:'{point.name}: {point.percentage:.0f}%',style:{fontSize:'11px'}}}},series:[{data:d.procurement.map((p,i)=>({name:p.material.split(' ')[0],y:p.total,color:BT.colors[i%BT.colors.length]}))}]}));
+
+  // Gantt
+  const msData=d.milestones.filter(m=>m.start&&m.end&&m.duration>0).map((m,i)=>{
+    const sp=m.start.split('-'),ep=m.end.split('-');
+    const col=m.status==='Complete'?S:m.status==='In Progress'?P:m.status==='Pending'?W:I;
+    return{x:Date.UTC(+sp[0],+sp[1]-1,+sp[2]||1),x2:Date.UTC(+ep[0],+ep[1]-1,+ep[2]||28),y:i,color:col};
+  });
+  const msCats=d.milestones.filter(m=>m.start&&m.end&&m.duration>0).map(m=>m.name);
+  if(msData.length)Highcharts.chart('ch-gantt',Highcharts.merge(BT,{chart:{type:'xrange'},title:{text:''},xAxis:{type:'datetime'},yAxis:{categories:msCats,reversed:true,title:{text:''}},series:[{name:'Phases',borderRadius:4,pointWidth:18,data:msData,dataLabels:{enabled:true,format:'{point.yCategory}',style:{fontSize:'10px',color:'#fff',textOutline:'none'}}}],legend:{enabled:false}}));
+
+  // Gauges
+  function G(id,v,t,c){Highcharts.chart(id,Highcharts.merge(BT,{chart:{type:'solidgauge'},title:{text:t,style:{fontSize:'12px'}},pane:{startAngle:-90,endAngle:90,background:[{innerRadius:'60%',outerRadius:'100%',shape:'arc',backgroundColor:'#eee',borderWidth:0}],center:['50%','70%'],size:'130%'},yAxis:{min:0,max:100,lineWidth:0,tickWidth:0,minorTickInterval:null,labels:{enabled:false}},series:[{data:[{y:v,color:c}],innerRadius:'60%',radius:'100%',dataLabels:{format:'<span style="font-size:18px;font-weight:700;color:#2c3e50">{y}%</span>',borderWidth:0,y:-25}}],tooltip:{enabled:false}}))}
+  G('g-sched',Math.min(100,Math.round(completedMs/totalMs*100+15)),'Schedule',S);
+  G('g-cost',totalBudget>0?Math.round((1-budgetSpent/totalBudget)*130):50,'Cost',budgetSpent/totalBudget>.5?W:S);
+  G('g-quality',94,'Quality',S);
+
+  // Radar
+  Highcharts.chart('ch-radar',Highcharts.merge(BT,{chart:{polar:true,type:'area'},title:{text:''},xAxis:{categories:['Schedule','Cost','Quality','Safety','Scope','Stakeholder'],tickmarkPlacement:'on',lineWidth:0},yAxis:{min:0,max:100,gridLineInterpolation:'polygon'},series:[{name:'Target',data:[85,85,90,95,85,80],color:P,fillOpacity:.1,pointPlacement:'on'},{name:'Actual',data:[Math.round(completedMs/totalMs*100+15),totalBudget>0?Math.round((1-budgetSpent/totalBudget)*130):50,94,d.safety.length?Math.round((2.5-lastSafety.trir)/2.5*100):80,82,85],color:S,fillOpacity:.2,pointPlacement:'on'}]}));
+
+  // Contract payment flow (sankey)
+  if(d.contracts.length){const flowData=d.contracts.map(c=>['Project Funds',c.contractor,c.value]);
+  Highcharts.chart('ch-flow',Highcharts.merge(BT,{title:{text:''},series:[{type:'sankey',keys:['from','to','weight'],data:flowData,nodes:[{id:'Project Funds',color:P}]}]}))}
+
+  // Monthly spend
+  Highcharts.chart('ch-spend',Highcharts.merge(BT,{chart:{type:'column'},title:{text:''},xAxis:{categories:months.filter((m,i)=>d.budget[i].actual>0)},yAxis:{title:{text:'$'}},plotOptions:{column:{borderRadius:3}},series:[{name:'Monthly Spend',data:d.budget.filter(b=>b.actual>0).map(b=>b.actual),colorByPoint:true}],legend:{enabled:false}}));
+
+  // Safety
+  if(d.safety.length)Highcharts.chart('ch-safety',Highcharts.merge(BT,{chart:{type:'column'},title:{text:''},xAxis:{categories:d.safety.map(s=>s.month)},yAxis:[{title:{text:'Incidents'},max:6},{title:{text:'TRIR'},opposite:true}],series:[{name:'Near Misses',data:d.safety.map(s=>s.near_misses),color:W,type:'column',borderRadius:3},{name:'Recordable',data:d.safety.map(s=>s.recordable),color:D,type:'column',borderRadius:3},{name:'TRIR',data:d.safety.map(s=>s.trir),color:S,type:'spline',yAxis:1,marker:{radius:4}}]}));
+}
+
+// Load JSON
+fetch('ConstructionPro-Data.json').then(r=>{if(!r.ok)throw new Error('JSON not found');return r.json()}).then(buildDashboard).catch(e=>{$('#load-msg').innerHTML=`<div style="color:var(--d)"><i class="fa-solid fa-triangle-exclamation"></i> Could not load data.<br><br><small>Make sure <strong>ConstructionPro-Data.json</strong> is in the same folder as this HTML file.<br>Run <code>python update_dashboard.py</code> to generate it from your Excel data.</small></div>`});
+</script>
+</body>
+</html>

@@ -1,0 +1,892 @@
+{
+  "project_info": {
+    "Project Name": "Greenfield Tower Complex",
+    "Project Number": "GTC-2025-001",
+    "Project Type": "Mixed-Use (Commercial + Residential)",
+    "Total Gross Area (SF)": 450000,
+    "Number of Floors": 12,
+    "Project Start Date": "2025-01-15",
+    "Target Completion": "2026-10-30",
+    "Contract Type": "Cost Plus GMP",
+    "Total Budget ($)": 48500000,
+    "Contingency %": 0.05
+  },
+  "cost_estimate": [
+    {
+      "division": "01",
+      "description": "General Requirements",
+      "cost": 3640000.0,
+      "confidence": "High",
+      "status": "Approved"
+    },
+    {
+      "division": "02",
+      "description": "Existing Conditions / Demolition",
+      "cost": 1260000.0,
+      "confidence": "High",
+      "status": "Approved"
+    },
+    {
+      "division": "03",
+      "description": "Concrete",
+      "cost": 7280000.0,
+      "confidence": "High",
+      "status": "Approved"
+    },
+    {
+      "division": "04",
+      "description": "Masonry",
+      "cost": 2180000.0,
+      "confidence": "Medium",
+      "status": "Under Review"
+    },
+    {
+      "division": "05",
+      "description": "Metals / Structural Steel",
+      "cost": 6310000.0,
+      "confidence": "High",
+      "status": "Approved"
+    },
+    {
+      "division": "06-09",
+      "description": "Wood, Thermal, Doors, Finishes",
+      "cost": 5820000.0,
+      "confidence": "Medium",
+      "status": "Under Review"
+    },
+    {
+      "division": "10-14",
+      "description": "Specialties, Equipment, Furnishings",
+      "cost": 3880000.0,
+      "confidence": "Medium",
+      "status": "Preliminary"
+    },
+    {
+      "division": "21-23",
+      "description": "Fire Suppression, Plumbing, HVAC",
+      "cost": 6790000.0,
+      "confidence": "High",
+      "status": "Approved"
+    },
+    {
+      "division": "26-28",
+      "description": "Electrical, Communications, Safety",
+      "cost": 5340000.0,
+      "confidence": "High",
+      "status": "Approved"
+    },
+    {
+      "division": "31-33",
+      "description": "Earthwork, Exterior, Utilities",
+      "cost": 3150000.0,
+      "confidence": "High",
+      "status": "Approved"
+    }
+  ],
+  "cost_total": 45650000.0,
+  "budget": [
+    {
+      "month": "Jan",
+      "budget": 2100000.0,
+      "actual": 2100000.0
+    },
+    {
+      "month": "Feb",
+      "budget": 2500000.0,
+      "actual": 2500000.0
+    },
+    {
+      "month": "Mar",
+      "budget": 3100000.0,
+      "actual": 3200000.0
+    },
+    {
+      "month": "Apr",
+      "budget": 2900000.0,
+      "actual": 2900000.0
+    },
+    {
+      "month": "May",
+      "budget": 3200000.0,
+      "actual": 3300000.0
+    },
+    {
+      "month": "Jun",
+      "budget": 2900000.0,
+      "actual": 2900000.0
+    },
+    {
+      "month": "Jul",
+      "budget": 3400000.0,
+      "actual": 3200000.0
+    },
+    {
+      "month": "Aug",
+      "budget": 3500000.0,
+      "actual": 0
+    },
+    {
+      "month": "Sep",
+      "budget": 3200000.0,
+      "actual": 0
+    },
+    {
+      "month": "Oct",
+      "budget": 3000000.0,
+      "actual": 0
+    },
+    {
+      "month": "Nov",
+      "budget": 2800000.0,
+      "actual": 0
+    },
+    {
+      "month": "Dec",
+      "budget": 2500000.0,
+      "actual": 0
+    }
+  ],
+  "change_orders": [
+    {
+      "id": "CO-001",
+      "description": "Foundation redesign \u2014 soil condition",
+      "amount": 420000.0,
+      "requested_by": "Structural Eng.",
+      "date": "Mar 15",
+      "impact": "+8 days",
+      "status": "Approved"
+    },
+    {
+      "id": "CO-002",
+      "description": "Upgraded HVAC for Level 5-8",
+      "amount": 285000.0,
+      "requested_by": "Owner",
+      "date": "Apr 22",
+      "impact": "+3 days",
+      "status": "Approved"
+    },
+    {
+      "id": "CO-003",
+      "description": "Additional fire stairs \u2014 code update",
+      "amount": 195000.0,
+      "requested_by": "Fire Marshal",
+      "date": "May 10",
+      "impact": "+5 days",
+      "status": "Approved"
+    },
+    {
+      "id": "CO-004",
+      "description": "Enhanced lobby finishes",
+      "amount": 180000.0,
+      "requested_by": "Owner",
+      "date": "Jun 5",
+      "impact": "None",
+      "status": "Pending"
+    },
+    {
+      "id": "CO-005",
+      "description": "Parking garage waterproofing upgrade",
+      "amount": 120000.0,
+      "requested_by": "Architect",
+      "date": "Jun 28",
+      "impact": "+2 days",
+      "status": "Under Review"
+    }
+  ],
+  "workforce": {
+    "Ironworkers": [
+      20.0,
+      30.0,
+      45.0,
+      52.0,
+      55.0,
+      50.0,
+      45.0,
+      35.0,
+      20.0,
+      10.0,
+      5.0,
+      0.0
+    ],
+    "Concrete": [
+      15.0,
+      25.0,
+      35.0,
+      48.0,
+      45.0,
+      42.0,
+      38.0,
+      30.0,
+      20.0,
+      12.0,
+      5.0,
+      0.0
+    ],
+    "Electricians": [
+      5.0,
+      8.0,
+      15.0,
+      20.0,
+      28.0,
+      32.0,
+      38.0,
+      35.0,
+      30.0,
+      25.0,
+      18.0,
+      10.0
+    ],
+    "Plumbers": [
+      3.0,
+      5.0,
+      10.0,
+      15.0,
+      22.0,
+      25.0,
+      28.0,
+      25.0,
+      20.0,
+      15.0,
+      10.0,
+      5.0
+    ],
+    "HVAC Techs": [
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      20.0,
+      28.0,
+      32.0,
+      30.0,
+      28.0,
+      22.0,
+      15.0,
+      8.0
+    ],
+    "Carpenters": [
+      5.0,
+      8.0,
+      12.0,
+      18.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      38.0,
+      30.0,
+      20.0,
+      10.0
+    ],
+    "Laborers": [
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      48.0,
+      50.0,
+      51.0,
+      48.0,
+      42.0,
+      35.0,
+      25.0,
+      15.0
+    ]
+  },
+  "equipment": [
+    {
+      "name": "Tower Crane #1",
+      "id": "TC-001",
+      "status": "Active",
+      "operator": "R. Martinez",
+      "hours": 1240.0,
+      "daily_rate": 2800.0
+    },
+    {
+      "name": "Concrete Pump",
+      "id": "CP-003",
+      "status": "Active",
+      "operator": "J. Wilson",
+      "hours": 890.0,
+      "daily_rate": 1500.0
+    },
+    {
+      "name": "Excavator CAT 320",
+      "id": "EX-002",
+      "status": "Maintenance",
+      "operator": "",
+      "hours": 2100.0,
+      "daily_rate": 950.0
+    },
+    {
+      "name": "Personnel Hoist",
+      "id": "PH-001",
+      "status": "Active",
+      "operator": "A. Chen",
+      "hours": 1560.0,
+      "daily_rate": 800.0
+    },
+    {
+      "name": "Boom Lift 60ft",
+      "id": "BL-004",
+      "status": "Idle",
+      "operator": "",
+      "hours": 450.0,
+      "daily_rate": 650.0
+    }
+  ],
+  "procurement": [
+    {
+      "material": "Structural Steel W14",
+      "supplier": "Nucor Steel",
+      "po": "PO-2087",
+      "quantity": "480 tons",
+      "unit_cost": 1850.0,
+      "total": 0,
+      "lead_time": "8 weeks",
+      "eta": "Jul 18",
+      "status": "Delayed"
+    },
+    {
+      "material": "Ready-Mix Concrete 5000psi",
+      "supplier": "Martin Marietta",
+      "po": "PO-2091",
+      "quantity": "12,000 CY",
+      "unit_cost": 165.0,
+      "total": 0,
+      "lead_time": "3 days",
+      "eta": "Ongoing",
+      "status": "Active"
+    },
+    {
+      "material": "Rebar #4-#8",
+      "supplier": "Commercial Metals",
+      "po": "PO-2094",
+      "quantity": "320 tons",
+      "unit_cost": 980.0,
+      "total": 0,
+      "lead_time": "4 weeks",
+      "eta": "Jul 10",
+      "status": "In Transit"
+    },
+    {
+      "material": "Curtain Wall Panels",
+      "supplier": "Kawneer",
+      "po": "PO-2103",
+      "quantity": "1,200 units",
+      "unit_cost": 420.0,
+      "total": 0,
+      "lead_time": "12 weeks",
+      "eta": "Sep 15",
+      "status": "Fabricating"
+    },
+    {
+      "material": "Electrical Switchgear",
+      "supplier": "Eaton Corp",
+      "po": "PO-2108",
+      "quantity": "6 units",
+      "unit_cost": 45000.0,
+      "total": 0,
+      "lead_time": "16 weeks",
+      "eta": "Oct 20",
+      "status": "Ordered"
+    },
+    {
+      "material": "Elevator Systems",
+      "supplier": "Otis Elevator",
+      "po": "PO-2112",
+      "quantity": "4 units",
+      "unit_cost": 185000.0,
+      "total": 0,
+      "lead_time": "20 weeks",
+      "eta": "Nov 15",
+      "status": "Ordered"
+    }
+  ],
+  "milestones": [
+    {
+      "name": "Site Mobilization",
+      "start": "2025-01-15",
+      "end": "2025-03-15",
+      "duration": 60.0,
+      "float": 0.0,
+      "status": "Complete",
+      "notes": ""
+    },
+    {
+      "name": "Foundation",
+      "start": "2025-02-01",
+      "end": "2025-05-30",
+      "duration": 119.0,
+      "float": 0.0,
+      "status": "Complete",
+      "notes": ""
+    },
+    {
+      "name": "Structural Steel L1-L4",
+      "start": "2025-04-01",
+      "end": "2025-07-15",
+      "duration": 105.0,
+      "float": 0.0,
+      "status": "Complete",
+      "notes": ""
+    },
+    {
+      "name": "Structural Steel L5-L10",
+      "start": "2025-06-15",
+      "end": "2025-10-30",
+      "duration": 137.0,
+      "float": 0.0,
+      "status": "In Progress",
+      "notes": "Critical path"
+    },
+    {
+      "name": "Concrete Deck L5-L10",
+      "start": "2025-08-01",
+      "end": "2025-11-30",
+      "duration": 122.0,
+      "float": 0.0,
+      "status": "Pending",
+      "notes": "Depends on steel"
+    },
+    {
+      "name": "Building Envelope",
+      "start": "2025-08-15",
+      "end": "2026-02-28",
+      "duration": 167.0,
+      "float": 0.0,
+      "status": "Future",
+      "notes": "Curtain wall + roofing"
+    },
+    {
+      "name": "MEP Rough-In",
+      "start": "2025-06-01",
+      "end": "2026-05-30",
+      "duration": 364.0,
+      "float": 5.0,
+      "status": "In Progress",
+      "notes": "Multi-phase"
+    },
+    {
+      "name": "Interior Finishes",
+      "start": "2026-02-01",
+      "end": "2026-09-30",
+      "duration": 242.0,
+      "float": 3.0,
+      "status": "Future",
+      "notes": ""
+    },
+    {
+      "name": "Elevator Installation",
+      "start": "2026-01-15",
+      "end": "2026-08-15",
+      "duration": 213.0,
+      "float": 0.0,
+      "status": "Future",
+      "notes": "Critical path"
+    },
+    {
+      "name": "Commissioning & Testing",
+      "start": "2026-09-01",
+      "end": "2026-10-30",
+      "duration": 60.0,
+      "float": 3.0,
+      "status": "Future",
+      "notes": ""
+    },
+    {
+      "name": "Substantial Completion",
+      "start": "2026-10-30",
+      "end": "2026-10-30",
+      "duration": 0.0,
+      "float": 0.0,
+      "status": "Future",
+      "notes": "TARGET DATE"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-01",
+      "description": "Steel supply chain disruption",
+      "probability": "Medium",
+      "impact": "High",
+      "score": 12.0,
+      "mitigation": "Dual-source agreement with secondary mill",
+      "owner": "Procurement Mgr"
+    },
+    {
+      "id": "R-02",
+      "description": "Extreme weather delays",
+      "probability": "Medium",
+      "impact": "Medium",
+      "score": 9.0,
+      "mitigation": "Float buffer; weather monitoring",
+      "owner": "Project Mgr"
+    },
+    {
+      "id": "R-03",
+      "description": "Subcontractor insolvency",
+      "probability": "Low",
+      "impact": "High",
+      "score": 8.0,
+      "mitigation": "Performance bonds; pre-qualified backup",
+      "owner": "Contracts Mgr"
+    },
+    {
+      "id": "R-04",
+      "description": "Code compliance changes",
+      "probability": "Low",
+      "impact": "Medium",
+      "score": 4.0,
+      "mitigation": "Regulatory monitoring; design flexibility",
+      "owner": "Architect"
+    },
+    {
+      "id": "R-05",
+      "description": "Labor shortage \u2014 skilled trades",
+      "probability": "High",
+      "impact": "Medium",
+      "score": 12.0,
+      "mitigation": "Apprenticeship programs; overtime budget",
+      "owner": "HR / Field Supt"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "SC-001",
+      "contractor": "Turner Construction",
+      "type": "GC \u2013 Cost Plus GMP",
+      "value": 28500000.0,
+      "milestones_done": 12.0,
+      "milestones_total": 12.0,
+      "compliance": 1.0,
+      "status": "Active"
+    },
+    {
+      "id": "SC-002",
+      "contractor": "Schindler Elevator",
+      "type": "Design-Build",
+      "value": 740000.0,
+      "milestones_done": 3.0,
+      "milestones_total": 8.0,
+      "compliance": 1.0,
+      "status": "Active"
+    },
+    {
+      "id": "SC-003",
+      "contractor": "Superior Electric",
+      "type": "Lump Sum",
+      "value": 3200000.0,
+      "milestones_done": 5.0,
+      "milestones_total": 10.0,
+      "compliance": 0.92,
+      "status": "Active"
+    },
+    {
+      "id": "SC-004",
+      "contractor": "Metro Plumbing",
+      "type": "Unit Price",
+      "value": 1800000.0,
+      "milestones_done": 4.0,
+      "milestones_total": 6.0,
+      "compliance": 1.0,
+      "status": "Active"
+    },
+    {
+      "id": "SC-005",
+      "contractor": "AcmeMech HVAC",
+      "type": "Lump Sum",
+      "value": 2900000.0,
+      "milestones_done": 3.0,
+      "milestones_total": 8.0,
+      "compliance": 0.78,
+      "status": "Under Review"
+    }
+  ],
+  "draws": [
+    {
+      "number": 1.0,
+      "period": "Jan 2025",
+      "requested": 2100000.0,
+      "approved": 2100000.0,
+      "retainage": 0,
+      "status": "Paid"
+    },
+    {
+      "number": 2.0,
+      "period": "Feb 2025",
+      "requested": 2450000.0,
+      "approved": 2450000.0,
+      "retainage": 0,
+      "status": "Paid"
+    },
+    {
+      "number": 3.0,
+      "period": "Mar 2025",
+      "requested": 3100000.0,
+      "approved": 3100000.0,
+      "retainage": 0,
+      "status": "Paid"
+    },
+    {
+      "number": 4.0,
+      "period": "Apr 2025",
+      "requested": 2850000.0,
+      "approved": 2850000.0,
+      "retainage": 0,
+      "status": "Paid"
+    },
+    {
+      "number": 5.0,
+      "period": "May 2025",
+      "requested": 3200000.0,
+      "approved": 3200000.0,
+      "retainage": 0,
+      "status": "Paid"
+    },
+    {
+      "number": 6.0,
+      "period": "Jun 2025",
+      "requested": 2900000.0,
+      "approved": 2900000.0,
+      "retainage": 0,
+      "status": "Paid"
+    },
+    {
+      "number": 7.0,
+      "period": "Jul 2025",
+      "requested": 3400000.0,
+      "approved": 3200000.0,
+      "retainage": 0,
+      "status": "Paid"
+    },
+    {
+      "number": 8.0,
+      "period": "Aug 2025",
+      "requested": 3100000.0,
+      "approved": 0,
+      "retainage": 0,
+      "status": "Pending"
+    }
+  ],
+  "warranties": [
+    {
+      "system": "Roofing Membrane",
+      "contractor": "Firestone BP",
+      "start": "Oct 2026",
+      "expiry": "Oct 2046",
+      "duration": "20 yr",
+      "claims": 0.0
+    },
+    {
+      "system": "HVAC Systems",
+      "contractor": "AcmeMech",
+      "start": "Oct 2026",
+      "expiry": "Oct 2028",
+      "duration": "24 mo",
+      "claims": 2.0
+    },
+    {
+      "system": "Elevator Systems",
+      "contractor": "Schindler",
+      "start": "Oct 2026",
+      "expiry": "Oct 2031",
+      "duration": "5 yr",
+      "claims": 0.0
+    },
+    {
+      "system": "Electrical Systems",
+      "contractor": "Superior Electric",
+      "start": "Oct 2026",
+      "expiry": "Oct 2028",
+      "duration": "24 mo",
+      "claims": 1.0
+    },
+    {
+      "system": "Curtain Wall",
+      "contractor": "Kawneer",
+      "start": "Oct 2026",
+      "expiry": "Oct 2036",
+      "duration": "10 yr",
+      "claims": 0.0
+    },
+    {
+      "system": "Plumbing",
+      "contractor": "Metro Plumbing",
+      "start": "Oct 2026",
+      "expiry": "Oct 2028",
+      "duration": "24 mo",
+      "claims": 3.0
+    },
+    {
+      "system": "Drywall crack repair",
+      "contractor": "L3 \u2014 Suite 302",
+      "start": "Finishes",
+      "expiry": "High",
+      "duration": "Resolved",
+      "claims": 0
+    },
+    {
+      "system": "HVAC balancing",
+      "contractor": "L2 \u2014 Common area",
+      "start": "Mechanical",
+      "expiry": "High",
+      "duration": "In Progress",
+      "claims": 0
+    },
+    {
+      "system": "Paint touch-up",
+      "contractor": "L4 \u2014 Corridor",
+      "start": "Finishes",
+      "expiry": "Low",
+      "duration": "Scheduled",
+      "claims": 0
+    },
+    {
+      "system": "Door hardware alignment",
+      "contractor": "L1 \u2014 Lobby",
+      "start": "Doors",
+      "expiry": "Medium",
+      "duration": "Resolved",
+      "claims": 0
+    },
+    {
+      "system": "Waterproofing seepage",
+      "contractor": "B1 \u2014 Garage",
+      "start": "Waterproofing",
+      "expiry": "Critical",
+      "duration": "In Progress",
+      "claims": 0
+    }
+  ],
+  "punch_list": [
+    {
+      "item": "Drywall crack repair",
+      "location": "L3 \u2014 Suite 302",
+      "trade": "Finishes",
+      "priority": "High",
+      "status": "Resolved"
+    },
+    {
+      "item": "HVAC balancing",
+      "location": "L2 \u2014 Common area",
+      "trade": "Mechanical",
+      "priority": "High",
+      "status": "In Progress"
+    },
+    {
+      "item": "Paint touch-up",
+      "location": "L4 \u2014 Corridor",
+      "trade": "Finishes",
+      "priority": "Low",
+      "status": "Scheduled"
+    },
+    {
+      "item": "Door hardware alignment",
+      "location": "L1 \u2014 Lobby",
+      "trade": "Doors",
+      "priority": "Medium",
+      "status": "Resolved"
+    },
+    {
+      "item": "Waterproofing seepage",
+      "location": "B1 \u2014 Garage",
+      "trade": "Waterproofing",
+      "priority": "Critical",
+      "status": "In Progress"
+    }
+  ],
+  "inspections": [
+    {
+      "date": "Jul 9",
+      "inspector": "J. Santos",
+      "area": "L6 \u2014 Deck pour",
+      "type": "Structural",
+      "findings": "Rebar spacing compliant. Form alignment OK.",
+      "result": "Pass"
+    },
+    {
+      "date": "Jul 9",
+      "inspector": "M. Nguyen",
+      "area": "L3 \u2014 MEP chase",
+      "type": "Plumbing",
+      "findings": "Fire stop missing at 3 penetrations.",
+      "result": "Fail"
+    },
+    {
+      "date": "Jul 8",
+      "inspector": "L. Brown",
+      "area": "L5 \u2014 Steel connections",
+      "type": "Structural",
+      "findings": "2 bolts under-torqued. Corrected on-site.",
+      "result": "Conditional"
+    },
+    {
+      "date": "Jul 8",
+      "inspector": "R. Garcia",
+      "area": "Site perimeter",
+      "type": "Safety",
+      "findings": "All barriers intact. Signage updated.",
+      "result": "Pass"
+    },
+    {
+      "date": "Jul 7",
+      "inspector": "J. Santos",
+      "area": "L4 \u2014 Electrical",
+      "type": "Electrical",
+      "findings": "Panel schedule verified. Ground fault OK.",
+      "result": "Pass"
+    }
+  ],
+  "safety": [
+    {
+      "month": "Jan",
+      "near_misses": 3.0,
+      "recordable": 1.0,
+      "trir": 1.8,
+      "days_without_incident": 22.0
+    },
+    {
+      "month": "Feb",
+      "near_misses": 2.0,
+      "recordable": 0.0,
+      "trir": 1.5,
+      "days_without_incident": 28.0
+    },
+    {
+      "month": "Mar",
+      "near_misses": 4.0,
+      "recordable": 1.0,
+      "trir": 1.6,
+      "days_without_incident": 14.0
+    },
+    {
+      "month": "Apr",
+      "near_misses": 2.0,
+      "recordable": 1.0,
+      "trir": 1.4,
+      "days_without_incident": 19.0
+    },
+    {
+      "month": "May",
+      "near_misses": 1.0,
+      "recordable": 0.0,
+      "trir": 1.1,
+      "days_without_incident": 31.0
+    },
+    {
+      "month": "Jun",
+      "near_misses": 3.0,
+      "recordable": 1.0,
+      "trir": 1.0,
+      "days_without_incident": 18.0
+    },
+    {
+      "month": "Jul",
+      "near_misses": 1.0,
+      "recordable": 0.0,
+      "trir": 0.8,
+      "days_without_incident": 47.0
+    }
+  ]
+}
